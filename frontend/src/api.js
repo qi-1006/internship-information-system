@@ -1,6 +1,10 @@
 export const pages = import.meta.env.MODE === "pages";
 export async function api(path, method = "GET", body) {
-  if (pages) return (await import("./preview.js")).simulate(path, method, body);
+  if (pages) {
+    // Match HTTP semantics: each response must be a fresh snapshot for Vue.
+    const { simulate } = await import("./preview.js");
+    return structuredClone(simulate(path, method, body));
+  }
   const headers = {};
   const token = sessionStorage.getItem("campus");
   if (token) headers.Authorization = "Bearer " + token;

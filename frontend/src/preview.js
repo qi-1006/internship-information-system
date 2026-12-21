@@ -72,6 +72,9 @@ export function simulate(url, method, d) {
         (!q.city || j.city === q.city) &&
         (!q.categoryId || j.categoryId == q.categoryId),
     );
+    if (path === "/admin/jobs") {
+      rows.sort((a,b) => Number(b.status === "PENDING") - Number(a.status === "PENDING"));
+    }
     if (q.sort === "salary") rows.sort((a, b) => b.salaryMax - a.salaryMax);
     return {
       total: rows.length,
@@ -138,7 +141,7 @@ export function simulate(url, method, d) {
         );
   if (method === "PATCH" && path.includes("applications/")) {
     apps.find(
-      (a) => a.application.id === Number(parts[2] || parts[3]),
+      (a) => a.application.id === Number(parts[1] === "enterprise" ? parts[3] : parts[2]),
     ).application.status = d.status || "WITHDRAWN";
     return;
   }
