@@ -1,0 +1,13 @@
+target/
+node_modules/
+dist/
+dist-pages/
+.env*
+!.env.example
+.idea/
+*.iml
+*.log
+uploads/
+.DS_Store
+*.docx
+*.zip
